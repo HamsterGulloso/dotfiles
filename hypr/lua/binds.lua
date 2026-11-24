@@ -60,22 +60,30 @@ hl.bind(mod_key("SHIFT + TAB"), utils.if_layout(
 ))
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mod_key("left"),  hl.dsp.focus { direction = "l" })
-hl.bind(mod_key("right"), hl.dsp.focus { direction = "r" })
-hl.bind(mod_key("up"),    hl.dsp.focus { direction = "u" })
-hl.bind(mod_key("down"),  hl.dsp.focus { direction = "d" })
+hl.bind(mod_key("LEFT"),  hl.dsp.focus{direction = "l"})
+hl.bind(mod_key("RIGHT"), hl.dsp.focus{direction = "r"})
+hl.bind(mod_key("UP"),    hl.dsp.focus{direction = "u"})
+hl.bind(mod_key("DOWN"),  hl.dsp.focus{direction = "d"})
 
 -- Move window like the above
-hl.bind(mod_key("SHIFT + left"),  hl.dsp.window.move { direction = "l" })
-hl.bind(mod_key("SHIFT + right"), hl.dsp.window.move { direction = "r" })
-hl.bind(mod_key("SHIFT + up"),    hl.dsp.window.move { direction = "u" })
-hl.bind(mod_key("SHIFT + down"),  hl.dsp.window.move { direction = "d" })
+hl.bind(mod_key("SHIFT + LEFT"), utils.if_else_layout(
+    "scrolling",
+    hl.dsp.window.swap{direction = "l"},
+    hl.dsp.window.move{direction = "l"}
+))
+hl.bind(mod_key("SHIFT + RIGHT"), utils.if_else_layout(
+    "scrolling",
+    hl.dsp.window.swap{direction = "r"},
+    hl.dsp.window.move{direction = "r"}
+))
+hl.bind(mod_key("SHIFT + UP"),   hl.dsp.window.move{direction = "u"})
+hl.bind(mod_key("SHIFT + DOWN"), hl.dsp.window.move{direction = "d"})
 
 -- Move group like the above
-hl.bind(mod_key("CTRL + left"),  hl.dsp.window.move { direction = "l", group_aware = true })
-hl.bind(mod_key("CTRL + right"), hl.dsp.window.move { direction = "r", group_aware = true })
-hl.bind(mod_key("CTRL + up"),    hl.dsp.window.move { direction = "u", group_aware = true })
-hl.bind(mod_key("CTRL + down"),  hl.dsp.window.move { direction = "d", group_aware = true })
+hl.bind(mod_key("CTRL + LEFT"),  hl.dsp.window.move{direction = "l", group_aware = true})
+hl.bind(mod_key("CTRL + RIGHT"), hl.dsp.window.move{direction = "r", group_aware = true})
+hl.bind(mod_key("CTRL + UP"),    hl.dsp.window.move{direction = "u", group_aware = true})
+hl.bind(mod_key("CTRL + DOWN"),  hl.dsp.window.move{direction = "d", group_aware = true})
 
 -- Switch workspaces with mainMod + [0-9]
 hl.bind(mod_key("1"), hl.dsp.focus { workspace = 1 })
@@ -112,14 +120,6 @@ hl.bind(mod_key("CTRL + 7"), hl.dsp.group.active { index = 7 })
 hl.bind(mod_key("CTRL + 8"), hl.dsp.group.active { index = 8 })
 hl.bind(mod_key("CTRL + 9"), hl.dsp.group.active { index = 9 })
 hl.bind(mod_key("CTRL + 0"), hl.dsp.group.active { index = 10 })
-
--- # Scroll through existing workspaces with mainMod + scroll
--- bind = SUPER, mouse_down, workspace, e+1
--- bind = SUPER, mouse_up, workspace, e-1
---
--- # Move/resize windows with mainMod + LMB/RMB and dragging
--- bindm = SUPER, mouse:272, movewindow
--- bindm = SUPER, mouse:273, resizewindow
 
 -- resizing
 hl.bind(mod_key("period"), hl.dsp.window.resize { x = 50,  y = 0,   relative = true })
